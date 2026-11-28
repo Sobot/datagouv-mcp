@@ -80,7 +80,11 @@ def register_get_resource_info_tool(mcp: FastMCP) -> None:
                 except Exception:  # noqa: BLE001, S110
                     pass
 
-            # Check if resource is available via Tabular API
+            # Check if resource is available via Tabular API (not every
+            # platform has one, e.g. data.gov.rs)
+            if not env_config.has_api("tabular_api"):
+                return "\n".join(content_parts)
+
             content_parts.append("")
             content_parts.append("Tabular API availability:")
             try:
