@@ -314,7 +314,7 @@ Docker is required for the recommended setup. Install it via [Docker Desktop](ht
 #### 🐳 With Docker (Recommended)
 
 ```shell
-# With default settings (port 8000, prod environment)
+# With default settings (port 8000, rs environment)
 docker compose up -d
 
 # With custom environment variables
@@ -328,7 +328,8 @@ docker compose down
 - `MCP_HOST`: host to bind to (defaults to `0.0.0.0`). Set to `127.0.0.1` for local development to follow MCP security best practices.
 - `MCP_PORT`: port for the MCP HTTP server (defaults to `8000` when unset).
 - `MCP_ENV`: environment name reported to Sentry (defaults to `local` when unset). Set explicitly to `prod`, `preprod`, or `demo` in your deployment.
-- `DATAGOUV_API_ENV`: `prod` (default) or `demo`. This controls which data.gouv.fr environement it uses the data from (https://www.data.gouv.fr or https://demo.data.gouv.fr). By default the MCP server talks to the production data.gouv.fr. Set `DATAGOUV_API_ENV=demo` if you specifically need the demo environment.
+- `DATAGOUV_API_ENV`: `rs` (default), `prod` or `demo`. This controls which data.gouv.fr environement it uses the data from (https://www.data.gouv.fr or https://demo.data.gouv.fr). Set `DATAGOUV_API_ENV=prod` to use the production data.gouv.fr. Set `DATAGOUV_API_ENV=demo` if you specifically need the demo environment.
+  `rs` uses [data.gov.rs](https://data.gov.rs), the Serbian national Open Data portal (also built on udata). It has no Tabular or Metrics API, so `query_resource_data` and `get_metrics` are not exposed in that mode and `get_resource_info` skips the Tabular API check, and tool descriptions are adapted to data.gov.rs.
 - `LOG_LEVEL`: Python logging level for the application (defaults to `INFO`). Common values: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`.
 - `SENTRY_DSN`: Sentry DSN to enable error and performance monitoring. Monitoring is disabled when unset.
 - `SENTRY_SAMPLE_RATE`: sampling rate for Sentry traces and profiles (float `0.0`–`1.0`, defaults to `1.0`).
@@ -354,7 +355,7 @@ You will need [uv](https://github.com/astral-sh/uv) to install dependencies and 
   MCP_HOST=127.0.0.1  # (defaults to 0.0.0.0, use 127.0.0.1 for local dev)
   MCP_PORT=8007  # (defaults to 8000 when unset)
   MCP_ENV=local  # environment name sent to Sentry (defaults to local when unset)
-  DATAGOUV_API_ENV=prod  # Allowed values: demo | prod (defaults to prod when unset)
+  DATAGOUV_API_ENV=rs  # Allowed values: demo | prod | rs (defaults to rs when unset)
   LOG_LEVEL=INFO  # Python log level (default: INFO)
   ```
 
