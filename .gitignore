@@ -80,3 +80,6 @@ Procfile
 
 # Env file
 .env
+
+# Address register downloads (scripts/download_adresni_registar.py)
+/adresni_registar/
